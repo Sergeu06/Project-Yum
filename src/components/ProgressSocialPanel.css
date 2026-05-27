@@ -1,0 +1,347 @@
+.progress-social-panel {
+  --progress-meta-width: 92px;
+  width: min(1100px, 100%);
+  margin: 0 0 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 16, 28, 0.85),
+    rgba(18, 24, 40, 0.9)
+  );
+  border-radius: 22px;
+  padding: 18px 20px 22px;
+  border: 1px solid rgba(49, 247, 255, 0.18);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 18px rgba(49, 247, 255, 0.12);
+}
+
+.progress-social-panel__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.progress-social-panel__title {
+  margin: 0;
+  font-size: clamp(1.18rem, 2.3vw, 1.34rem);
+  color: var(--accent-yellow);
+}
+
+.progress-social-panel__subtitle {
+  margin: 0;
+  color: color-mix(in oklab, var(--text-primary) 62%, transparent);
+  font-size: 0.9rem;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.progress-card {
+  background: rgba(12, 18, 32, 0.8);
+  border-radius: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(49, 247, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(49, 247, 255, 0.05), 0 10px 20px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.progress-card--season {
+  background: linear-gradient(
+    165deg,
+    rgba(12, 18, 32, 0.9),
+    color-mix(in oklab, rgba(12, 18, 32, 0.92) 78%, var(--cp-accent-cyan))
+  );
+  align-self: start;
+}
+
+.progress-season-body {
+  display: grid;
+  gap: 12px;
+}
+
+.progress-season-focus {
+  display: grid;
+  gap: 10px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(49, 247, 255, 0.16);
+  background:
+    linear-gradient(180deg, rgba(9, 14, 26, 0.92), rgba(12, 18, 32, 0.86)),
+    radial-gradient(circle at top right, rgba(49, 247, 255, 0.12), transparent 44%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.progress-season-focus__header {
+  display: grid;
+  gap: 4px;
+}
+
+.progress-season-focus__eyebrow {
+  color: rgba(49, 247, 255, 0.74);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.progress-season-focus__title {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.progress-season-focus__text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.progress-card__title {
+  margin: 0;
+  color: var(--cp-accent-cyan);
+  font-size: 1rem;
+}
+
+.progress-kpi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.progress-kpi-row strong {
+  color: var(--cp-accent-yellow);
+}
+
+.progress-radiant-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 154px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 96, 110, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 42%),
+    linear-gradient(145deg, rgba(34, 10, 14, 0.96), rgba(18, 9, 18, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+.progress-radiant-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.08) 18%, transparent 36%),
+    radial-gradient(circle at top right, rgba(255, 96, 110, 0.22), transparent 36%);
+  pointer-events: none;
+}
+
+.progress-radiant-card__label,
+.progress-radiant-card__rank,
+.progress-radiant-card__rating,
+.progress-radiant-card__meta {
+  position: relative;
+  z-index: 1;
+}
+
+.progress-radiant-card__label,
+.progress-radiant-card__meta {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.progress-radiant-card__label {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.progress-radiant-card__rank {
+  color: #ff9aa5;
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+}
+
+.progress-radiant-card__rating {
+  margin-top: auto;
+  font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #fff3f4;
+  text-shadow: 0 0 18px rgba(255, 96, 110, 0.18);
+}
+
+.progress-radiant-card__meta {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.progress-line--season {
+  gap: 8px;
+}
+
+.progress-season-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.progress-season-metric {
+  min-width: 0;
+  min-height: 86px;
+  padding: 12px 12px 11px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  border-radius: 14px;
+  border: 1px solid rgba(49, 247, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(10, 15, 28, 0.88), rgba(14, 20, 34, 0.82));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+.progress-season-metric__label {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.progress-season-metric__value {
+  color: var(--text-primary);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.progress-season-metric__meta {
+  color: rgba(232, 240, 255, 0.62);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.progress-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-line {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-line__top,
+.progress-achievement-line__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.progress-line__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.progress-line__value {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.progress-line__track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(49, 247, 255, 0.12);
+  overflow: hidden;
+}
+
+.progress-line__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cp-accent-cyan), var(--cp-accent-yellow));
+  box-shadow: 0 0 8px rgba(49, 247, 255, 0.4);
+}
+
+.progress-achievement-line {
+  border-top: 1px solid rgba(49, 247, 255, 0.14);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-achievement-line:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.progress-achievement-line__bottom {
+  display: grid;
+  grid-template-columns: var(--progress-meta-width) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-achievement-line__meta {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.progress-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  .progress-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .progress-social-panel {
+    padding: 16px 14px 18px;
+    border-radius: 18px;
+    --progress-meta-width: 82px;
+  }
+
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-season-metrics {
+    gap: 8px;
+  }
+
+  .progress-season-metric {
+    min-height: 80px;
+    padding: 11px 10px 10px;
+  }
+}

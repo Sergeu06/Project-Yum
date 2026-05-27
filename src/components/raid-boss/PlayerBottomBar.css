@@ -1,0 +1,189 @@
+.player-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0;
+  box-sizing: border-box;
+  z-index: 1000;
+  background: linear-gradient(
+    to top,
+    rgba(30, 30, 30, 0.95),
+    transparent 100px
+  );
+  pointer-events: none;
+}
+
+.player-bottom-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.player-hand-platform {
+  position: relative;
+  max-width: 900px;
+  margin-bottom: 0px;
+  background: linear-gradient(
+    145deg,
+    var(--surface-2),
+    color-mix(in oklab, var(--surface-3) 80%, transparent)
+  );
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  padding: 24px 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  z-index: 2;
+
+  /* pointer-events: none;  <-- Удалите эту строку */
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 8px 16px color-mix(in oklab, var(--accent-yellow) 5%, transparent),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2);
+  overflow: visible;
+}
+
+.raid-safe-zone {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 180px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 220, 120, 0.28);
+  background: rgba(9, 14, 22, 0.82);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, background 0.18s ease;
+  z-index: 3;
+}
+
+.raid-safe-zone--visible {
+  opacity: 0.86;
+  transform: translateX(-50%) translateY(0);
+}
+
+.raid-safe-zone--active {
+  border-color: rgba(255, 220, 120, 0.88);
+  background: rgba(42, 32, 10, 0.92);
+  color: var(--accent-yellow);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(255, 205, 86, 0.2);
+}
+
+/* Явно сохраняем тень при фокусе и активном состоянии */
+.player-hand-platform:focus,
+.player-hand-platform:active {
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 8px 16px color-mix(in oklab, var(--accent-yellow) 5%, transparent),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.player-hand-platform::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 8px;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--accent-yellow) 22%, transparent),
+    transparent
+  );
+  opacity: 0.7;
+  z-index: 0;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 8px 16px color-mix(in oklab, var(--accent-yellow) 5%, transparent),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.energy-indicator {
+  position: absolute;
+  top: -12px;
+  left: -18px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--accent-pve); /* ярко-зелёный */
+  text-shadow: 1px 1px 2px rgba(6, 10, 20, 0.85);
+  padding: 4px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .player-bottom-bar {
+    padding: 0 16px 12px;
+    box-sizing: border-box;
+  }
+
+  .player-hand-platform {
+    width: min(100%, 1000px);
+    padding: 24px 32px 34px;
+  }
+
+  .raid-safe-zone {
+    min-width: 210px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .player-bottom-bar {
+    padding: 0 24px 18px;
+    background: linear-gradient(
+      to top,
+      rgba(20, 24, 38, 0.96),
+      rgba(20, 24, 38, 0.62) 24%,
+      transparent 100%
+    );
+  }
+
+  .player-hand-platform {
+    width: min(100%, 1120px);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    padding: 26px 38px 34px;
+  }
+
+  .raid-safe-zone {
+    top: -24px;
+    padding-inline: 18px;
+  }
+
+  .energy-indicator {
+    top: -14px;
+    left: 8px;
+    font-size: 1.9rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .player-hand-platform {
+    width: min(100%, 1180px);
+    padding-inline: 44px;
+  }
+}

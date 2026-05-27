@@ -1,0 +1,880 @@
+.raid-roulette-overlay,
+.raid-result-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.25);
+  color: var(--accent-yellow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--app-font);
+  font-size: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 20px)
+    20px
+    calc(env(safe-area-inset-bottom, 0px) + 20px);
+  z-index: 9999;
+  text-align: center;
+}
+
+.raid-roulette-overlay--reveal .raid-roulette-item:not(.winner) {
+  opacity: 0.4;
+  filter: blur(1px);
+}
+
+.raid-roulette-overlay--reveal .raid-roulette-item.winner {
+  animation: winner-pulse 700ms ease-out;
+  color: var(--accent-yellow);
+  font-weight: bold;
+  box-shadow: 0 0 18px rgba(255, 209, 128, 0.5);
+}
+
+.raid-roulette-overlay--reveal .raid-roulette-highlight {
+  animation: highlight-flash 350ms ease-out;
+}
+
+.raid-roulette-title {
+  margin-bottom: 6px;
+  font-size: 28px;
+}
+
+.raid-roulette-subtitle {
+  margin-bottom: 18px;
+  color: color-mix(in oklab, var(--accent-yellow) 70%, var(--text-primary));
+  font-size: 16px;
+}
+
+.raid-roulette-window {
+  position: relative;
+  width: min(360px, calc(100vw - 40px));
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--accent-yellow) 40%, transparent);
+  background: rgba(22, 18, 12, 0.9);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  margin-bottom: 18px;
+}
+
+.raid-roulette-reel {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.raid-roulette-highlight {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 64px;
+  transform: translateY(-50%);
+  border-top: 1px solid color-mix(in oklab, var(--accent-yellow) 60%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--accent-yellow) 60%, transparent);
+  background: color-mix(in oklab, var(--accent-yellow) 10%, transparent);
+  pointer-events: none;
+}
+
+.raid-roulette-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 6px 18px;
+  color: color-mix(in oklab, var(--text-primary) 75%, var(--accent-yellow));
+  font-size: 18px;
+  letter-spacing: 0.3px;
+  border: 1px solid color-mix(in oklab, var(--accent-yellow) 35%, transparent);
+  background: rgba(18, 14, 10, 0.85);
+  border-radius: 10px;
+  margin: 0 12px;
+}
+
+.raid-roulette-item-label {
+  text-align: left;
+}
+
+.raid-roulette-item-value {
+  min-width: 80px;
+  text-align: right;
+}
+
+.raid-roulette-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.raid-roulette-item-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: 1;
+}
+
+.raid-roulette-item-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, var(--accent-yellow) 40%, transparent);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.raid-roulette-note {
+  font-size: 13px;
+  color: color-mix(in oklab, var(--accent-yellow) 70%, transparent);
+}
+
+.raid-result-overlay {
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(255, 196, 92, 0.18),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 20% 12%,
+      rgba(49, 247, 255, 0.12),
+      transparent 26%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 22, 0.96),
+      rgba(6, 10, 18, 0.94)
+    );
+  color: var(--text-primary);
+}
+
+.raid-result-panel {
+  width: min(560px, 100%);
+  display: grid;
+  gap: 16px;
+  padding: 24px 22px 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(49, 247, 255, 0.18);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 21, 37, 0.98),
+      rgba(10, 15, 28, 0.96)
+    );
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.56),
+    0 0 22px rgba(49, 247, 255, 0.08);
+}
+
+.raid-result-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(49, 247, 255, 0.12),
+      rgba(255, 196, 92, 0.08) 45%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+.raid-result-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.raid-result-header {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.raid-result-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(49, 247, 255, 0.24);
+  background: rgba(12, 18, 32, 0.72);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.raid-result-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.1rem);
+  line-height: 0.95;
+  color: var(--accent-yellow);
+  text-shadow: 0 0 18px rgba(255, 196, 92, 0.24);
+}
+
+.raid-result-subtitle {
+  margin: 0;
+  max-width: 34ch;
+  color: color-mix(in oklab, var(--text-primary) 78%, var(--accent-yellow));
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.raid-result-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.raid-result-stat,
+.raid-result-bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 92px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 18, 32, 0.92),
+      rgba(10, 15, 26, 0.88)
+    );
+  border: 1px solid rgba(49, 247, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+.raid-result-stat-label,
+.raid-result-bonus-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.raid-result-stat-value,
+.raid-result-bonus-value {
+  font-size: clamp(1.15rem, 4.8vw, 1.56rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.raid-result-stat--damage {
+  border-color: color-mix(in oklab, var(--accent-pvp) 36%, transparent);
+}
+
+.raid-result-stat--damage .raid-result-stat-value {
+  color: var(--accent-pvp);
+}
+
+.raid-result-stat--cards {
+  border-color: color-mix(in oklab, var(--accent-cyan) 32%, transparent);
+}
+
+.raid-result-stat--cards .raid-result-stat-value {
+  color: var(--accent-cyan);
+}
+
+.raid-result-stat--coins {
+  border-color: color-mix(in oklab, var(--accent-yellow) 38%, transparent);
+}
+
+.raid-result-stat--coins .raid-result-stat-value {
+  color: var(--accent-yellow);
+}
+
+.raid-result-stat--recipes {
+  border-color: color-mix(in oklab, var(--accent-magenta) 36%, transparent);
+}
+
+.raid-result-stat--recipes .raid-result-stat-value {
+  color: var(--accent-magenta);
+}
+
+.raid-result-stat--tickets {
+  border-color: color-mix(in oklab, var(--accent-cyan) 34%, transparent);
+}
+
+.raid-result-stat--tickets .raid-result-stat-value {
+  color: var(--accent-cyan);
+}
+
+.raid-result-stat--xp {
+  border-color: color-mix(in oklab, var(--accent-pve) 36%, transparent);
+}
+
+.raid-result-stat--xp .raid-result-stat-value {
+  color: var(--accent-pve);
+}
+
+.raid-result-bonus {
+  min-height: 0;
+  border-color: color-mix(in oklab, var(--accent-yellow) 42%, transparent);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(22, 19, 10, 0.92),
+      rgba(14, 18, 30, 0.94)
+    );
+}
+
+.raid-result-bonus-value {
+  color: var(--accent-yellow);
+  text-shadow: 0 0 12px rgba(255, 214, 140, 0.24);
+}
+
+.raid-result-exit {
+  width: min(280px, 100%);
+  justify-self: center;
+  margin-top: 2px;
+  font-size: 1rem;
+}
+
+.raid-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at top, rgba(49, 247, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 85%, rgba(255, 200, 87, 0.1), transparent 42%),
+    rgba(2, 5, 10, 0.96);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--app-font);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 20px)
+    20px
+    calc(env(safe-area-inset-bottom, 0px) + 20px);
+  z-index: 10000;
+  text-align: center;
+}
+
+.raid-confirm-panel {
+  position: relative;
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 22px 22px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(8, 12, 24, 0.94));
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(49, 247, 255, 0.12);
+}
+
+.raid-confirm-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 26px;
+  border: 1px solid rgba(49, 247, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(13, 22, 39, 0.44), rgba(8, 14, 24, 0.12));
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.raid-confirm-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.raid-confirm-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.raid-confirm-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(49, 247, 255, 0.22);
+  background: rgba(8, 18, 32, 0.78);
+  color: var(--accent-cyan);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(49, 247, 255, 0.12);
+}
+
+.raid-confirm-title {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  line-height: 1;
+  color: var(--accent-yellow);
+  text-shadow: 0 0 18px rgba(255, 196, 92, 0.24);
+}
+
+.raid-confirm-subtitle {
+  margin: 0;
+  max-width: 38ch;
+  color: color-mix(in oklab, var(--text-primary) 76%, var(--accent-yellow));
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.raid-confirm-showcase {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(49, 247, 255, 0.14);
+  background:
+    radial-gradient(circle at top, rgba(49, 247, 255, 0.07), transparent 46%),
+    linear-gradient(180deg, rgba(10, 16, 28, 0.92), rgba(8, 12, 22, 0.9));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.raid-confirm-showcase--card {
+  grid-template-columns: minmax(0, 236px) minmax(0, 1fr);
+  text-align: left;
+}
+
+.raid-confirm-showcase--resource {
+  grid-template-columns: 1fr;
+}
+
+.raid-confirm-card-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.raid-confirm-card-shell .card-frame-wrapper {
+  width: min(236px, 100%);
+  margin: 0 auto;
+}
+
+.raid-confirm-icon-wrap {
+  width: 138px;
+  height: 138px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 196, 92, 0.22);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(49, 247, 255, 0.16), transparent 42%),
+    linear-gradient(180deg, rgba(18, 26, 42, 0.96), rgba(11, 16, 29, 0.92));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.raid-confirm-icon {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(255, 196, 92, 0.22));
+}
+
+.raid-confirm-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.raid-confirm-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 92, 0.18);
+  background: rgba(24, 18, 8, 0.68);
+  color: var(--accent-yellow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.raid-confirm-value-main {
+  font-size: clamp(1.9rem, 6vw, 2.45rem);
+  line-height: 1;
+  color: var(--text-primary);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+.raid-confirm-meta {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.raid-confirm-btn {
+  width: min(280px, 100%);
+  align-self: center;
+  margin-top: 2px;
+  font-size: 1rem;
+}
+
+@media (min-width: 680px) {
+  .raid-confirm-showcase--resource {
+    grid-template-columns: 148px minmax(0, 1fr);
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .raid-roulette-overlay,
+  .raid-result-overlay,
+  .raid-confirm-overlay {
+    padding-inline: 16px;
+  }
+
+  .raid-roulette-title,
+  .raid-confirm-title {
+    font-size: clamp(1.6rem, 7vw, 1.9rem);
+  }
+
+  .raid-roulette-subtitle {
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .raid-roulette-window {
+    width: min(360px, calc(100vw - 32px));
+    margin-bottom: 14px;
+  }
+
+  .raid-roulette-item {
+    margin: 0 8px;
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+
+  .raid-roulette-item-content {
+    gap: 10px;
+  }
+
+  .raid-roulette-item-value {
+    min-width: 64px;
+  }
+
+  .raid-result-panel {
+    gap: 14px;
+    padding: 18px 16px 16px;
+    border-radius: 20px;
+  }
+
+  .raid-result-title {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+
+  .raid-result-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .raid-result-stats {
+    gap: 10px;
+  }
+
+  .raid-result-stat,
+  .raid-result-bonus {
+    min-height: 84px;
+    padding: 12px 13px;
+    border-radius: 16px;
+  }
+
+  .raid-result-exit {
+    width: 100%;
+  }
+
+  .raid-confirm-panel {
+    gap: 16px;
+    padding: 18px 16px 16px;
+    border-radius: 22px;
+  }
+
+  .raid-confirm-panel::before {
+    border-radius: 20px;
+  }
+
+  .raid-confirm-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .raid-confirm-showcase {
+    gap: 16px;
+    padding: 16px 14px;
+    border-radius: 20px;
+  }
+
+  .raid-confirm-showcase--card,
+  .raid-confirm-showcase--resource {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .raid-confirm-card-shell .card-frame-wrapper {
+    width: min(210px, 100%);
+  }
+
+  .raid-confirm-icon-wrap {
+    width: 120px;
+    height: 120px;
+    border-radius: 24px;
+  }
+
+  .raid-confirm-icon {
+    width: 68px;
+    height: 68px;
+  }
+
+  .raid-confirm-details {
+    align-items: center;
+    text-align: center;
+  }
+
+  .raid-confirm-value-main {
+    font-size: clamp(1.75rem, 8vw, 2.15rem);
+  }
+
+  .raid-confirm-btn {
+    width: 100%;
+  }
+}
+
+.bonus-amount {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--accent-pve);
+  font-weight: bold;
+  height: 40px;
+  line-height: 40px;
+  margin-left: 4px;
+  opacity: 0;
+  animation-duration: 3s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.bonus-amount--coins {
+  animation-name: bonus-coins;
+}
+
+.bonus-amount--recipes {
+  animation-name: bonus-recipes;
+}
+
+.bonus-amount--tickets {
+  animation-name: bonus-tickets;
+}
+
+.xp-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: rgba(0, 191, 255, 0.1);
+  z-index: 10000;
+  transition: opacity 1s ease 3s;
+}
+
+.xp-bar-inner {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(to right, var(--accent-cyan), color-mix(in oklab, var(--accent-cyan) 70%, var(--text-primary)));
+  transition: width 1s ease;
+  overflow: hidden;
+}
+
+.xp-bar--levelup .xp-bar-inner {
+  filter: brightness(1.2);
+}
+
+.xp-bar-flash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 10%,
+    rgba(255, 255, 255, 0.65) 45%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  animation: xp-flash 650ms ease-out;
+}
+
+.xp-label {
+  position: fixed;
+  top: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  z-index: 10001;
+}
+
+.xp-label--levelup {
+  animation: xp-bounce 500ms ease-out;
+}
+
+.raid-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.raid-confetti-piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 2px;
+  background: hsl(var(--hue), 85%, 70%);
+  animation: raid-confetti 1.2s ease-out var(--delay) forwards;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+@keyframes winner-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes highlight-flash {
+  0% {
+    background: color-mix(in oklab, var(--accent-yellow) 10%, transparent);
+  }
+  50% {
+    background: rgba(255, 210, 140, 0.35);
+  }
+  100% {
+    background: color-mix(in oklab, var(--accent-yellow) 10%, transparent);
+  }
+}
+
+@keyframes bonus-coins {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1);
+  }
+}
+
+@keyframes bonus-recipes {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(6px, -6px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -20px);
+  }
+}
+
+@keyframes bonus-tickets {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.08);
+  }
+}
+
+@keyframes xp-flash {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes xp-bounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes raid-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--rotation));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonus-amount,
+  .raid-roulette-overlay--reveal .raid-roulette-item.winner,
+  .raid-roulette-overlay--reveal .raid-roulette-highlight,
+  .xp-bar-flash,
+  .xp-label--levelup,
+  .raid-confetti-piece {
+    animation: none !important;
+  }
+}

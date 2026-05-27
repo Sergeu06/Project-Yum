@@ -1,0 +1,11 @@
+.deckbuilder-overlay { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.7); display:flex; align-items:center; justify-content:center; padding: 12px; }
+.deckbuilder-modal { width:min(980px, 96vw); max-height: 90vh; overflow:auto; background:#111826; border:1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 12px; }
+.deckbuilder-toolbar { display:flex; gap:8px; margin-bottom: 10px; flex-wrap: wrap; }
+.deckbuilder-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.deckbuilder-list { border:1px solid rgba(255,255,255,.15); border-radius: 8px; min-height: 180px; max-height: 280px; overflow:auto; padding:8px; display:flex; flex-direction:column; gap:6px; }
+.deckbuilder-title { font-weight: 700; margin-bottom: 6px; }
+.deck-chip { text-align:left; border:1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.03); color:#fff; border-radius:6px; padding: 6px; }
+.deck-chip.in { border-color: rgba(67, 217, 255, 0.6); }
+.deckbuilder-presets { margin-top: 10px; display:flex; gap:8px; flex-wrap: wrap; }
+.deckbuilder-actions { margin-top: 10px; display:flex; justify-content:flex-end; gap:8px; }
+@media (max-width: 768px) { .deckbuilder-grid { grid-template-columns: 1fr; } }

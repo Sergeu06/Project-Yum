@@ -1,0 +1,419 @@
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.player-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%; /* 👈 круг */
+  object-fit: cover;
+  border: 2px solid var(--accent-yellow);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+
+  position: relative; /* 👈 теперь damage-number будет отталкиваться от аватарки */
+}
+
+.multiplier-label {
+  position: absolute;
+  bottom: -18px;
+  right: -6px;
+  color: var(--accent-magenta);
+  font-weight: 600;
+  font-size: 0.9em;
+  text-shadow: 0 0 6px
+    color-mix(in oklab, var(--accent-magenta) 50%, transparent);
+  pointer-events: none;
+}
+
+.priority-label {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: var(--accent-yellow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--surface-2) 70%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.priority-label-top {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.priority-label-bottom {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hp-bar-container {
+  display: flex; /* горизонтальное расположение */
+  align-items: center; /* выравнивание по центру по вертикали */
+  gap: 6px; /* расстояние между HP и "П" */
+  position: relative;
+  width: auto; /* чтобы буква не накладывалась */
+}
+
+.hp-multiplier-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--accent-magenta) 55%, var(--surface-2));
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px
+    color-mix(in oklab, var(--accent-magenta) 50%, transparent);
+  box-shadow: 0 0 12px
+    color-mix(in oklab, var(--accent-magenta) 45%, transparent);
+  pointer-events: none;
+}
+
+.avatar-multiplier-label {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--accent-magenta) 55%, var(--surface-2));
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.82em;
+  letter-spacing: 0.3px;
+  text-shadow: 0 0 4px
+    color-mix(in oklab, var(--accent-magenta) 40%, transparent);
+  box-shadow: 0 3px 8px
+    color-mix(in oklab, var(--accent-magenta) 25%, transparent);
+  border: 1px solid color-mix(in oklab, var(--text-primary) 12%, transparent);
+  pointer-events: none;
+  text-align: center;
+  min-width: 38px;
+}
+
+.avatar-multiplier-top {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.avatar-multiplier-bottom {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Общие стили тултипа */
+.priority-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 100%; /* справа от буквы */
+  transform: translateY(-50%) translateX(8px); /* вертикально по центру, небольшой отступ справа */
+  background: color-mix(in oklab, var(--surface-2) 90%, transparent);
+  color: var(--text-primary);
+  font-size: 0.8em;
+  padding: 8px 12px;
+  border-radius: 8px;
+  width: 220px;
+  text-align: left;
+  animation: fadeIn 0.2s ease-out;
+  line-height: 1.4em;
+  z-index: 20000;
+}
+
+/* Убираем горизонтальные правки */
+.tooltip-above,
+.tooltip-below {
+  top: 50%; /* только вертикальное центрирование */
+  left: 100%;
+  transform: translateY(-50%) translateX(8px);
+  z-index: 20000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(8px);
+  }
+}
+
+@media (min-width: 768px) {
+  .player-avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .hp-bar {
+    width: min(260px, 32vw);
+  }
+}
+
+@media (min-width: 1024px) {
+  .player-avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .hp-bar {
+    width: min(320px, 24vw);
+    height: 22px;
+  }
+
+  .hp-multiplier-label,
+  .avatar-multiplier-label {
+    font-size: 0.9rem;
+  }
+
+  .priority-tooltip {
+    width: 260px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hp-bar {
+    width: min(360px, 22vw);
+  }
+}
+
+/* PvP status HUD refresh */
+.battle-status-card .info-container {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.player-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar-wrapper {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.player-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  border: 1px solid rgba(49, 247, 255, 0.2);
+  background:
+    radial-gradient(circle at top center, rgba(49, 247, 255, 0.14), transparent 56%),
+    rgba(7, 12, 24, 0.92);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(49, 247, 255, 0.08);
+}
+
+.player-identity-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.player-identity-role {
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: rgba(191, 202, 222, 0.7);
+}
+
+.player-identity--top .player-identity-role {
+  color: rgba(255, 196, 92, 0.82);
+}
+
+.player-identity--bottom .player-identity-role {
+  color: rgba(49, 247, 255, 0.82);
+}
+
+.player-identity-name {
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.player-identity-level {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.battle-status-card .hp-bar-container {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.battle-status-card .hp-bar {
+  width: clamp(150px, 19vw, 320px);
+  height: 22px;
+  border-radius: 999px;
+}
+
+.battle-status-card .hp-text {
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+}
+
+.hp-multiplier-label,
+.avatar-multiplier-label {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(119, 56, 204, 0.92), rgba(78, 32, 144, 0.88));
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.24),
+    0 0 14px rgba(167, 82, 255, 0.14);
+}
+
+.avatar-multiplier-top,
+.avatar-multiplier-bottom {
+  left: auto;
+  right: -8px;
+  transform: none;
+}
+
+.avatar-multiplier-top {
+  top: -8px;
+}
+
+.avatar-multiplier-bottom {
+  top: -8px;
+  bottom: auto;
+}
+
+.priority-label {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 92, 0.24);
+  background: rgba(255, 196, 92, 0.12);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+  z-index: 3;
+}
+
+.priority-label-top {
+  top: 50%;
+  right: 8px;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.priority-label-bottom {
+  top: 50%;
+  right: 8px;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.priority-tooltip {
+  border-radius: 14px;
+  border: 1px solid rgba(49, 247, 255, 0.18);
+  background: linear-gradient(180deg, rgba(9, 14, 26, 0.98), rgba(13, 20, 34, 0.94));
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.34);
+  color: var(--text-primary);
+}
+
+@media (max-width: 1023px) {
+  .player-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+
+  .battle-status-card .hp-bar {
+    width: clamp(136px, 26vw, 250px);
+  }
+
+  .player-identity-name {
+    max-width: 14ch;
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .battle-status-card .info-container,
+  .battle-status-card .hp-bar-container {
+    width: 100%;
+  }
+
+  .battle-status-card .hp-bar-container {
+    padding-right: 38px;
+  }
+
+  .player-identity {
+    gap: 10px;
+  }
+
+  .player-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+
+  .player-identity-role {
+    font-size: 0.56rem;
+  }
+
+  .player-identity-name {
+    max-width: 16ch;
+    font-size: 0.88rem;
+  }
+
+  .player-identity-level {
+    min-height: 22px;
+    font-size: 0.62rem;
+  }
+
+  .battle-status-card .hp-bar {
+    width: min(100%, 240px);
+    height: 20px;
+  }
+
+  .battle-status-card .priority-label-top,
+  .battle-status-card .priority-label-bottom {
+    right: 0;
+  }
+
+  .battle-status-card .hp-text {
+    font-size: 0.74rem;
+  }
+
+  .priority-tooltip {
+    width: min(240px, calc(100vw - 32px));
+    font-size: 0.72rem;
+  }
+}

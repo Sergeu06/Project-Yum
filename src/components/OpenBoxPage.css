@@ -1,0 +1,254 @@
+.open-box-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5vw 2vw;
+  color: var(--text-primary);
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+.box-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  margin: 200px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.plate,
+.lid,
+.card-reveal {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.plate {
+  bottom: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.lid {
+  top: 96px;
+  width: 80%;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+.lid.open {
+  animation: flyAway 1.4s forwards;
+}
+
+@keyframes flyAway {
+  0% {
+    transform: translateX(-50%) translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateX(-60%) translateY(-150px) rotate(-25deg);
+  }
+  100% {
+    transform: translateX(-150%) translateY(-600px) rotate(-75deg);
+  }
+}
+
+.card-reveal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) scale(0.1);
+  transform-origin: center center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  z-index: 2;
+}
+
+.card-reveal.visible {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.card-reveal .card-frame-wrapper {
+  max-width: min(240px, 70vw);
+}
+
+.result-text {
+  text-align: center;
+  margin-top: -30vw;
+  color: var(--text-primary);
+}
+
+.result-title {
+  color: var(--text-muted);
+}
+
+.result-name {
+  color: var(--accent-reward);
+  font-weight: 700;
+}
+
+.result-chance {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.rarity-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  opacity: calc(0.5 * var(--effects));
+  pointer-events: none;
+  animation: cp-flicker 2.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rarity-glow {
+    animation: none;
+  }
+}
+
+.cp-low .rarity-glow,
+[data-effects="low"] .rarity-glow {
+  opacity: calc(0.25 * var(--effects));
+}
+
+.rarity-common {
+  background: radial-gradient(
+    circle,
+    rgba(49, 247, 255, 0.4) 0%,
+    rgba(12, 16, 28, 0.9) 80%
+  );
+}
+
+.rarity-rare {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent-cyan) 55%, transparent) 0%,
+    color-mix(in oklab, var(--surface-1) 85%, transparent) 80%
+  );
+}
+
+.rarity-epic {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent-magenta) 55%, transparent) 0%,
+    color-mix(in oklab, var(--surface-1) 85%, transparent) 80%
+  );
+}
+
+.rarity-legendary {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent-yellow) 60%, transparent) 0%,
+    color-mix(in oklab, var(--surface-1) 85%, transparent) 80%
+  );
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.02);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  80% {
+    transform: scale(1.03);
+  }
+  99% {
+    transform: scale(1);
+  }
+}
+
+.box-container.loading {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+/* финальные состояния у тебя уже заданы классами .open / .visible.
+   этот класс просто убирает плавность, чтобы «доскакать» мгновенно */
+.lid.no-anim,
+.card-reveal.no-anim {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (min-width: 768px) {
+  .open-box-page {
+    justify-content: center;
+    padding: clamp(48px, 8vh, 84px) 4vw;
+  }
+
+  .box-container {
+    max-width: 520px;
+    height: 360px;
+    margin: 100px auto 40px;
+  }
+
+  .result-text {
+    margin-top: clamp(-120px, -10vw, -64px);
+    max-width: 720px;
+  }
+
+  .result-title {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+  }
+
+  .result-name {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+  }
+
+  .result-chance {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .open-box-page {
+    padding: clamp(56px, 8vh, 96px) 5vw;
+  }
+
+  .box-container {
+    max-width: 620px;
+    height: 420px;
+    margin: 80px auto 24px;
+  }
+
+  .lid {
+    top: 132px;
+  }
+
+  .card-reveal .card-frame-wrapper {
+    max-width: min(280px, 24vw);
+  }
+
+  .result-text {
+    margin-top: -56px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .box-container {
+    max-width: 700px;
+    height: 480px;
+  }
+}

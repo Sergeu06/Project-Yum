@@ -1,0 +1,112 @@
+.countdown-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  transition: opacity 320ms ease;
+}
+
+.countdown-transition-overlay.is-rendered {
+  pointer-events: none;
+}
+
+.countdown-transition-overlay.is-visible,
+.countdown-transition-overlay.is-hiding {
+  opacity: 1;
+}
+
+.countdown-transition-overlay.is-hiding {
+  opacity: 0;
+}
+
+.countdown-transition-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 79, 216, 0.18), transparent 44%),
+    radial-gradient(circle at 78% 0%, rgba(49, 247, 255, 0.2), transparent 48%),
+    linear-gradient(180deg, rgba(5, 6, 12, 0.94) 0%, rgba(8, 12, 24, 0.98) 100%);
+  backdrop-filter: blur(6px);
+}
+
+.countdown-transition-overlay__panel {
+  position: relative;
+  width: min(92vw, 560px);
+  border-radius: var(--radius-lg);
+  border: var(--border-strong);
+  box-shadow: var(--shadow-soft), var(--glow-cyan);
+  background: linear-gradient(135deg, rgba(13, 18, 34, 0.92), rgba(19, 26, 44, 0.96));
+  padding: clamp(20px, 4vw, 34px);
+  color: var(--text-primary);
+  pointer-events: none;
+  transform: scale(0.96) translateZ(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition: transform 320ms ease, opacity 320ms ease;
+}
+
+.countdown-transition-overlay.is-visible .countdown-transition-overlay__panel {
+  opacity: 1;
+  transform: scale(1) translateZ(0);
+  pointer-events: auto;
+}
+
+.countdown-transition-overlay.is-hiding .countdown-transition-overlay__panel {
+  opacity: 0;
+  transform: scale(0.98) translateZ(0);
+}
+
+.countdown-transition-overlay__label {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.countdown-transition-overlay__title {
+  margin: 10px 0 6px;
+  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.countdown-transition-overlay__players {
+  margin: 0;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.countdown-transition-overlay__players-separator {
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+}
+
+.countdown-transition-overlay__value {
+  margin-top: 16px;
+  font-size: clamp(3.4rem, 15vw, 6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  text-shadow: 0 0 20px rgba(49, 247, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-transition-overlay,
+  .countdown-transition-overlay__panel {
+    transition-duration: 1ms;
+  }
+}

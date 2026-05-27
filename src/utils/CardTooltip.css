@@ -1,0 +1,13 @@
+.tooltip-popup {
+  background: color-mix(in oklab, var(--surface-2) 96%, transparent);
+  color: var(--accent-yellow);
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px
+    color-mix(in oklab, var(--accent-yellow) 55%, transparent);
+  max-width: 240px;
+  font-size: 14px;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(2px);
+}

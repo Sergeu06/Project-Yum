@@ -1,0 +1,11 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0; /* Убирает любую рамку */
+  box-sizing: border-box; /* Устанавливает правильный расчёт размеров */
+}
+
+body {
+  text-align: center;
+}
+  

@@ -1,0 +1,1284 @@
+/* --- Основной стиль руки игрока с картами --- */
+.player-hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+  width: 80vw; /* Используем vw для динамического масштабирования по ширине экрана */
+  max-width: 1200px; /* Ограничение максимальной ширины */
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.card-in-hand-wrapper {
+  position: relative;
+  max-width: calc((100% - 8px * 4) / 5);
+  min-width: 48px;
+  width: 18vw; /* Карта занимает ~16% ширины экрана — регулируйте */
+  max-width: 140px; /* максимальный размер карты */
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border-radius: 4px; /* 👈 Совпадает с .card-in-hand-wrapper */
+  touch-action: none;
+}
+
+@media (max-width: 768px) {
+  .player-hand {
+    gap: 18px;
+    width: 92vw;
+  }
+
+  .card-in-hand-wrapper {
+    width: 22vw;
+    max-width: 160px;
+  }
+}
+
+.card-in-hand-wrapper:hover {
+  transform: translateY(-20px) scale(1.1) rotateZ(8deg);
+  z-index: 3;
+  box-shadow: 0 0 20px color-mix(in oklab, var(--accent-yellow) 70%, transparent);
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s ease-in-out;
+}
+
+.card-in-hand-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  background-color: rgba(12, 16, 28, 0.9); /* Темный фон */
+  box-shadow: 0 0 12px color-mix(in oklab, var(--accent-yellow) 40%, transparent);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+/* Угловые блоки с ценой и уроном */
+.card-corner {
+  position: absolute;
+  font-weight: bold;
+  font-size: 1em;
+  padding: 0.2em 0.5em;
+  border-radius: 6px;
+  user-select: none;
+  pointer-events: none;
+  text-shadow: 2px 2px 3px rgba(6, 10, 20, 0.85);
+  color: var(--text-primary);
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.card-corner.cost {
+  color: var(--accent-pve);
+  top: -12px;
+  left: -12px;
+}
+
+.card-corner.damage,
+.card-corner.damage_over_time {
+  color: var(--accent-pvp) !important; /* красный */
+}
+
+.card-corner.damage_multiplier {
+  color: var(--accent-magenta) !important; /* фиолетовый */
+}
+
+.card-corner.top-left {
+  top: 6px;
+  left: 6px;
+}
+.card-corner.top-right {
+  top: 6px;
+  right: 6px;
+}
+.card-corner.bottom-left {
+  bottom: 6px;
+  left: 6px;
+}
+
+/* Кнопка «Играть карту» */
+.playcardbutton {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(145deg, var(--surface-3), var(--surface-2));
+  color: var(--text-primary);
+  font-weight: bold;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--accent-yellow) 20%, transparent);
+  z-index: 2000;
+  display: block;
+  opacity: 1;
+  animation: popIn 0.15s ease-out;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+}
+.playcardbutton:hover {
+  background: linear-gradient(145deg, rgba(12, 16, 28, 0.95), rgba(9, 12, 20, 0.95));
+  transform: translateX(-50%) scale(1.08);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.55),
+    0 0 0 1px color-mix(in oklab, var(--accent-yellow) 20%, transparent);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Выделенная карта */
+.card-in-hand-wrapper.selected {
+  z-index: 5;
+  transform: translateY(-14px) scale(1.15) rotateZ(3deg);
+  box-shadow: 0 0 18px 5px
+    color-mix(in oklab, var(--accent-yellow) 80%, transparent);
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+/* --- Новая динамичная анимация атаки босса --- */
+.playing-card-fly {
+  position: fixed;
+  width: 140px; /* чуть больше для эффекта */
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  animation: boss-attack-dynamic 0.35s linear forwards;
+  z-index: 35;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  will-change: transform, opacity, filter;
+  filter: drop-shadow(
+    0 0 12px color-mix(in oklab, var(--accent-yellow) 70%, transparent)
+  );
+}
+
+/* Энергетическое свечение с мерцанием и расширением */
+.playing-card-fly::before,
+.playing-card-fly::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.7;
+  animation-timing-function: ease-in-out;
+  will-change: transform, opacity, box-shadow;
+  animation-iteration-count: infinite;
+}
+
+.playing-card-fly::before {
+  width: 160%;
+  height: 160%;
+  top: -30%;
+  left: -30%;
+  box-shadow: 0 0 40px 18px color-mix(in oklab, var(--accent-yellow) 70%, transparent),
+    0 0 60px 30px rgba(255, 200, 0, 0.5),
+    inset 0 0 40px 20px color-mix(in oklab, var(--accent-yellow) 85%, transparent);
+  animation: pulse-glow-dynamic 0.7s ease-in-out infinite alternate;
+}
+
+.playing-card-fly::after {
+  width: 250%;
+  height: 250%;
+  top: -75%;
+  left: -75%;
+  box-shadow: 0 0 50px 30px color-mix(in oklab, var(--accent-yellow) 40%, transparent),
+    0 0 90px 50px rgba(255, 220, 0, 0.25);
+  animation: pulse-glow-dynamic 1.3s ease-in-out infinite alternate;
+}
+
+/* Усиленный пульс свечения */
+@keyframes pulse-glow-dynamic {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.3;
+    box-shadow: 0 0 40px 15px color-mix(in oklab, var(--accent-yellow) 60%, transparent),
+      0 0 60px 25px rgba(255, 200, 0, 0.45);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+    box-shadow: 0 0 60px 30px color-mix(in oklab, var(--accent-yellow) 100%, transparent),
+      0 0 80px 40px rgba(255, 230, 0, 0.6);
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.4;
+    box-shadow: 0 0 50px 20px color-mix(in oklab, var(--accent-yellow) 80%, transparent),
+      0 0 70px 30px rgba(255, 220, 0, 0.5);
+  }
+}
+
+@keyframes boss-attack-dynamic {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1) rotate(0deg);
+    filter: brightness(1)
+      drop-shadow(
+        0 0 12px color-mix(in oklab, var(--accent-yellow) 70%, transparent)
+      );
+  }
+  30% {
+    /* Плавное медленное движение по Y */
+    transform: translateX(-50%) translateY(-120px) scale(1.1) rotate(0deg);
+    filter: brightness(1.3)
+      drop-shadow(
+        0 0 25px color-mix(in oklab, var(--accent-yellow) 70%, transparent)
+      );
+    opacity: 1;
+  }
+  60% {
+    /* Ускоренное движение дальше вниз */
+    transform: translateX(-50%) translateY(-350px) scale(1.5) rotate(0deg);
+    filter: brightness(1.7)
+      drop-shadow(
+        0 0 45px color-mix(in oklab, var(--accent-yellow) 70%, transparent)
+      );
+    opacity: 0.85;
+  }
+  85% {
+    /* Ещё быстрее и масштаб уменьшается */
+    transform: translateX(-50%) translateY(-480px) scale(1.3) rotate(0deg);
+    filter: brightness(1.9)
+      drop-shadow(
+        0 0 55px color-mix(in oklab, var(--accent-yellow) 70%, transparent)
+      );
+    opacity: 0.5;
+  }
+  100% {
+    /* Конец — исчезновение */
+    opacity: 0;
+    transform: translateX(-50%) translateY(-550px) scale(0.2) rotate(0deg);
+    filter: brightness(2.5) blur(3px);
+  }
+}
+
+/* --- Тряска экрана для визуализации попадания по боссу --- */
+.screen-shake {
+  animation: shake 0.5s linear;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate(-5px, 5px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(5px, -5px) rotate(1deg);
+  }
+  30% {
+    transform: translate(-5px, -5px) rotate(-1deg);
+  }
+  40% {
+    transform: translate(5px, 5px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-3px, 3px) rotate(0deg);
+  }
+  60% {
+    transform: translate(3px, -3px) rotate(-1deg);
+  }
+  70% {
+    transform: translate(-3px, -3px) rotate(1deg);
+  }
+  80% {
+    transform: translate(3px, 3px) rotate(0deg);
+  }
+  90% {
+    transform: translate(-2px, 2px) rotate(-1deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* --- Дезактивация руки игрока --- */
+.player-hand[style*="pointer-events: none"] {
+  cursor: default;
+  opacity: 0.7;
+  user-select: none;
+}
+
+.player-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1000;
+  background: linear-gradient(
+    to top,
+    rgba(30, 30, 30, 0.95),
+    transparent 100px
+  );
+  transform: translateY(0);
+  animation: bar-slide-in 0.5s cubic-bezier(0.25, 1.25, 0.5, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.player-bottom-bar.dragging {
+  pointer-events: none;
+}
+
+.player-bottom-bar.dragging .player-hand,
+.player-bottom-bar.dragging .card-in-hand-wrapper {
+  pointer-events: auto;
+}
+
+.player-bottom-bar.hidden {
+  animation: bar-slide-out 0.4s cubic-bezier(0.6, -0.3, 0.7, 1.2) forwards;
+}
+
+@keyframes bar-slide-in {
+  0% {
+    transform: translateY(200px) scale(0.95);
+    opacity: 0;
+    filter: brightness(0.7) blur(3px);
+  }
+  60% {
+    transform: translateY(-12px) scale(1.02);
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+  80% {
+    transform: translateY(6px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes bar-slide-out {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+  30% {
+    transform: translateY(20px) scale(0.98);
+    opacity: 0.9;
+    filter: brightness(0.9);
+  }
+  100% {
+    transform: translateY(200px) scale(0.95);
+    opacity: 0;
+    filter: brightness(0.7) blur(3px);
+  }
+}
+
+.player-bottom-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.player-hand-platform {
+  position: relative;
+  max-width: 900px;
+  margin-bottom: 0px;
+  background: linear-gradient(
+    145deg,
+    var(--surface-2),
+    color-mix(in oklab, var(--surface-3) 80%, transparent)
+  );
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  padding: 24px 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  z-index: 2;
+
+  /* pointer-events: none;  <-- Удалите эту строку */
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow: 0 -4px 10px rgba(4, 6, 14, 0.5),
+    inset 0 8px 16px color-mix(in oklab, var(--accent-yellow) 5%, transparent),
+    inset 0 -6px 12px rgba(4, 6, 14, 0.2);
+  overflow: visible;
+}
+
+/* Явно сохраняем тень при фокусе и активном состоянии */
+.player-hand-platform:focus,
+.player-hand-platform:active {
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 8px 16px color-mix(in oklab, var(--accent-yellow) 5%, transparent),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.player-hand-platform::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 8px;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--accent-yellow) 22%, transparent),
+    transparent
+  );
+  opacity: 0.7;
+  z-index: 0;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 8px 16px color-mix(in oklab, var(--accent-yellow) 5%, transparent),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.energy-indicator {
+  position: absolute;
+  top: -12px;
+  left: -18px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--accent-pve); /* ярко-зелёный */
+  text-shadow: 1px 1px 2px rgba(6, 10, 20, 0.85);
+  padding: 4px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  user-select: none;
+}
+:root {
+  --card-width: 90px; /* 👈 возьми эти размеры из .opponent-card-back */
+  --card-height: 140px;
+}
+
+/* карты на поле */
+.played-card-wrapper {
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  margin: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* чтобы картинка внутри не ломала пропорции */
+.played-card-wrapper .card-frame-wrapper,
+.played-card-wrapper .opponent-card-back {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* PvP hand HUD refresh */
+.player-bottom-bar {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding:
+    0
+    max(10px, env(safe-area-inset-right, 0px))
+    max(8px, env(safe-area-inset-bottom, 0px))
+    max(10px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 20, 0) 0%,
+      rgba(8, 12, 20, 0.42) 20%,
+      rgba(6, 9, 16, 0.84) 100%
+    );
+  pointer-events: none;
+}
+
+.player-bottom-bar::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(49, 247, 255, 0) 0%,
+      rgba(49, 247, 255, 0.05) 48%,
+      rgba(255, 196, 92, 0.08) 100%
+    );
+  opacity: 0.8;
+}
+
+.player-bottom-bar.hidden {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+.player-hand-platform {
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  padding: 18px 18px 16px;
+  display: grid;
+  gap: 14px;
+  align-items: stretch;
+  border-radius: 28px 28px 0 0;
+  border: 1px solid rgba(49, 247, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(9, 14, 26, 0.96), rgba(12, 18, 30, 0.92)),
+    radial-gradient(circle at top center, rgba(49, 247, 255, 0.12), transparent 52%);
+  box-shadow:
+    0 -12px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 24px rgba(49, 247, 255, 0.08);
+  pointer-events: auto;
+  backdrop-filter: blur(16px);
+}
+
+.player-hand-platform::after {
+  left: 12%;
+  right: 12%;
+  bottom: 6px;
+  height: 10px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(49, 247, 255, 0.18),
+      rgba(255, 196, 92, 0.06) 44%,
+      transparent 72%
+    );
+  box-shadow: none;
+}
+
+.player-hand-topline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.player-hand-topline .battle-status-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.player-hand-topline .battle-status-card--player-inline {
+  display: none;
+}
+
+.battle-status-card--player-inline .hp-multiplier-label {
+  display: none;
+}
+
+.player-hand-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(49, 247, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(9, 14, 26, 0.82), rgba(11, 17, 28, 0.72)),
+    radial-gradient(circle at top right, rgba(49, 247, 255, 0.08), transparent 40%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 12px 22px rgba(0, 0, 0, 0.18);
+}
+
+.player-hand-copy,
+.player-hand-summary {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.player-hand-kicker {
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--cp-accent-cyan);
+}
+
+.player-hand-title {
+  font-size: clamp(0.94rem, 1.2vw, 1.12rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.player-hand-summary {
+  max-width: min(32vw, 360px);
+  justify-items: end;
+  text-align: right;
+}
+
+.player-hand-phase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 92, 0.24);
+  background: rgba(255, 196, 92, 0.1);
+  color: var(--accent-yellow);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.player-hand-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.player-hand {
+  width: 100%;
+  max-width: none;
+  justify-content: center;
+  gap: clamp(8px, 1vw, 12px);
+  padding: 2px 0 4px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(49, 247, 255, 0.35) transparent;
+}
+
+.player-hand::-webkit-scrollbar {
+  height: 6px;
+}
+
+.player-hand::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.player-hand::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(49, 247, 255, 0.28);
+}
+
+.card-in-hand-wrapper {
+  flex: 0 0 auto;
+  width: clamp(78px, 7.2vw, 110px);
+  max-width: 110px;
+  min-width: 68px;
+  border-radius: 14px;
+  transform-origin: center bottom;
+}
+
+.card-in-hand-image {
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at top center, rgba(49, 247, 255, 0.08), transparent 56%),
+    rgba(9, 14, 26, 0.94);
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.28),
+    0 0 14px rgba(49, 247, 255, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-in-hand-wrapper:hover {
+    transform: translateY(-16px) scale(1.06) rotateZ(4deg);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.card-in-hand-wrapper.selected {
+  transform: translateY(-12px) scale(1.1) rotateZ(2deg);
+  box-shadow:
+    0 0 0 1px rgba(49, 247, 255, 0.24),
+    0 0 22px rgba(49, 247, 255, 0.18);
+}
+
+.card-corner {
+  font-size: 0.88rem;
+  text-shadow: 0 2px 6px rgba(5, 8, 16, 0.88);
+}
+
+.card-corner.cost {
+  top: -10px;
+  left: -6px;
+}
+
+.playcardbutton {
+  min-height: 34px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background:
+    linear-gradient(160deg, rgba(255, 196, 92, 0.18), rgba(49, 247, 255, 0.16))
+      padding-box,
+    linear-gradient(160deg, rgba(255, 196, 92, 0.5), rgba(49, 247, 255, 0.45))
+      border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.34);
+}
+
+.playcardbutton:hover {
+  background:
+    linear-gradient(160deg, rgba(255, 196, 92, 0.24), rgba(49, 247, 255, 0.2))
+      padding-box,
+    linear-gradient(160deg, rgba(255, 196, 92, 0.54), rgba(49, 247, 255, 0.5))
+      border-box;
+}
+
+@media (min-width: 1024px) {
+  .player-hand-header {
+    align-items: center;
+  }
+
+  .player-hand-title {
+    font-size: 0.98rem;
+  }
+
+  .player-hand-hint {
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 1023px) {
+  .player-bottom-bar {
+    padding-inline: max(8px, env(safe-area-inset-left, 0px));
+  }
+
+  .player-hand-platform {
+    width: min(100%, 960px);
+    padding: 16px 14px 14px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .player-hand-topline {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .player-hand-topline .battle-status-card--player-inline {
+    display: grid;
+  }
+
+  .player-hand-header {
+    gap: 12px;
+  }
+
+  .player-hand-summary {
+    max-width: 42%;
+  }
+
+  .card-in-hand-wrapper {
+    width: clamp(84px, 14vw, 132px);
+    max-width: 132px;
+  }
+}
+
+@media (max-width: 767px) {
+  .player-bottom-bar {
+    padding:
+      0
+      max(8px, env(safe-area-inset-right, 0px))
+      max(6px, env(safe-area-inset-bottom, 0px))
+      max(8px, env(safe-area-inset-left, 0px));
+  }
+
+  .player-hand-platform {
+    gap: 10px;
+    padding: 12px 10px 12px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .player-hand-topline {
+    gap: 10px;
+  }
+
+  .player-hand-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .player-hand-title {
+    font-size: 0.9rem;
+  }
+
+  .player-hand-summary {
+    max-width: none;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .player-hand-hint {
+    font-size: 0.74rem;
+    line-height: 1.25;
+    display: none;
+  }
+
+  .player-hand {
+    gap: 10px;
+    padding-bottom: 4px;
+  }
+
+  .card-in-hand-wrapper {
+    width: clamp(78px, 22vw, 108px);
+    max-width: 108px;
+    min-width: 72px;
+  }
+
+  .card-in-hand-wrapper.selected {
+    transform: translateY(-8px) scale(1.06);
+  }
+
+  .card-corner {
+    font-size: 0.76rem;
+  }
+
+  .playcardbutton {
+    font-size: 0.75rem;
+    min-height: 30px;
+    padding: 6px 10px;
+  }
+}
+
+/* PvP tray responsive reflow */
+.player-bottom-bar {
+  position: absolute;
+  left: var(--battle-gutter);
+  right: var(--battle-gutter);
+  bottom: var(--battle-safe-bottom);
+  width: auto;
+  padding: 0;
+  background: none;
+  z-index: 13;
+  transition:
+    opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.player-bottom-bar::before {
+  display: none;
+}
+
+.player-bottom-bar.hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.player-bottom-bar.dragging .player-hand-platform,
+.player-bottom-bar.dragging .player-hand-platform *,
+.player-bottom-bar.dragging .player-hand,
+.player-bottom-bar.dragging .card-in-hand-wrapper {
+  pointer-events: auto !important;
+}
+
+.player-hand-platform {
+  position: relative;
+  overflow: visible;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  align-items: end;
+  gap: 14px;
+  padding: 12px 14px 10px;
+  border-radius: 22px;
+}
+
+.player-hand-topline {
+  min-width: 0;
+}
+
+.player-hand-topline .battle-status-card--player-inline {
+  display: grid;
+  height: 100%;
+}
+
+.player-hand-energy-mobile {
+  display: none;
+}
+
+.player-mobile-status {
+  display: none;
+}
+
+.player-hand {
+  min-width: 0;
+  justify-content: flex-start;
+  gap: clamp(8px, 1vw, 12px);
+  padding: 0 2px 2px;
+  overscroll-behavior-x: contain;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transform-origin: bottom center;
+  transition:
+    opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform, filter;
+}
+
+.player-bottom-bar.hidden .player-hand {
+  opacity: 0;
+  transform: translateY(120px) scale(0.94);
+  filter: blur(10px) saturate(0.7);
+  pointer-events: none;
+}
+
+.player-bottom-bar.hidden .card-in-hand-wrapper {
+  pointer-events: none;
+}
+
+.card-in-hand-wrapper {
+  width: clamp(72px, 7.4vw, 104px);
+  max-width: 104px;
+  min-width: 64px;
+}
+
+@media (max-width: 1023px) {
+  .player-bottom-bar.hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .player-hand {
+    min-height: calc(var(--card-height) + 8px);
+  }
+
+  .player-bottom-bar.hidden .player-hand {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transform: none;
+    filter: none;
+    pointer-events: none;
+  }
+
+  .player-bottom-bar.hidden .player-hand-topline,
+  .player-bottom-bar.hidden .player-hand-energy-mobile,
+  .player-bottom-bar.hidden .battle-status-card--player-inline {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+
+  .player-hand-platform {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 12px 10px;
+    border-radius: 20px;
+  }
+
+  .player-hand {
+    gap: 10px;
+  }
+
+  .card-in-hand-wrapper {
+    width: clamp(74px, 13vw, 102px);
+    max-width: 102px;
+    min-width: 68px;
+  }
+}
+
+@media (max-width: 767px) {
+  .player-bottom-bar.hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .player-hand {
+    min-height: calc(var(--card-height) + 4px);
+  }
+
+  .player-mobile-status {
+    position: fixed;
+    left: calc(var(--battle-gutter) + 2px);
+    right: calc(var(--battle-gutter) + 2px);
+    bottom: calc(var(--battle-safe-bottom) + var(--card-height) + 74px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-inline: 0;
+    z-index: 16;
+    pointer-events: none;
+    transition:
+      bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: bottom, transform, opacity;
+  }
+
+  .player-mobile-status > * {
+    pointer-events: auto;
+  }
+
+  .player-mobile-status--compact {
+    bottom: calc(var(--battle-safe-bottom) + 8px);
+  }
+
+  .player-hand-platform {
+    gap: 6px;
+    padding: 6px 6px 8px;
+    border-radius: 16px;
+  }
+
+  .player-hand-topline {
+    display: none;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline {
+    display: grid;
+    flex: 1 1 auto;
+    max-width: calc(100% - 88px);
+    min-width: 0;
+    padding: 0;
+    gap: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .battle-status-card__eyebrow,
+  .player-mobile-status .battle-status-card--player-inline .battle-status-card__meta,
+  .player-mobile-status .battle-status-card--player-inline .battle-status-card__utility,
+  .player-mobile-status .battle-status-card--player-inline .player-identity-copy,
+  .player-mobile-status .battle-status-card--player-inline .hp-multiplier-label {
+    display: none;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .battle-status-card__body--player {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .battle-status-card__body--player .info-container {
+    width: auto;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .battle-status-card__body--player .hp-bar-container {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    padding-right: 38px;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .player-identity {
+    gap: 0;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .player-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    margin-left: 6px;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .hp-bar {
+    width: 100%;
+    height: 18px;
+  }
+
+  .player-mobile-status .battle-status-card--player-inline .priority-label-bottom {
+    right: 0;
+    margin-right: 110px;
+  }
+
+  .player-hand-energy-mobile {
+    display: flex;
+    flex: 0 0 auto;
+  }
+
+  .recipes-container--player-mobile {
+    min-height: 32px;
+    padding: 5px 8px;
+    border-radius: 12px;
+  }
+
+  .player-hand {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    width: 100%;
+    justify-items: center;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0 4px 2px;
+    scroll-padding-inline: 4px;
+  }
+
+  .card-in-hand-wrapper {
+    flex: initial;
+    width: min(100%, 68px);
+    max-width: 68px;
+    min-width: 0;
+    align-self: flex-end;
+  }
+
+  .card-in-hand-wrapper.selected {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .card-corner {
+    font-size: 0.72rem;
+  }
+
+  .playcardbutton {
+    font-size: 0.7rem;
+    min-height: 28px;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .player-hand {
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    gap: 4px;
+    padding: 0 2px 2px;
+    scroll-padding-inline: 2px;
+  }
+
+  .card-in-hand-wrapper {
+    width: min(100%, 64px);
+    max-width: 64px;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 700px) {
+  .player-hand-platform {
+    padding: 7px 8px 6px;
+  }
+
+  .player-hand {
+    gap: 6px;
+  }
+
+  .card-in-hand-wrapper {
+    width: clamp(60px, 15vw, 80px);
+    max-width: 80px;
+    min-width: 56px;
+  }
+}
+
+/* Final desktop tray sizing override. Kept last to beat legacy duplicated tray rules. */
+@media (min-width: 1024px) {
+  .player-hand-topline {
+    display: none;
+  }
+
+  .player-hand-platform {
+    width: min(100%, 860px);
+    gap: 0;
+    grid-template-columns: 1fr;
+    padding: 0 4px 0;
+    border: 1px solid rgba(49, 247, 255, 0.14);
+    border-radius: 16px 16px 0 0;
+    background:
+      linear-gradient(180deg, rgba(9, 14, 26, 0.94), rgba(12, 18, 30, 0.9)),
+      radial-gradient(circle at top center, rgba(49, 247, 255, 0.08), transparent 58%);
+    box-shadow:
+      0 -10px 24px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 18px rgba(49, 247, 255, 0.06);
+    backdrop-filter: blur(14px);
+  }
+
+  .player-hand-platform::before {
+    content: none;
+  }
+
+  .player-hand-platform::after {
+    display: none;
+  }
+
+  .player-hand {
+    width: 100%;
+    justify-content: center;
+    gap: clamp(2px, 0.4vw, 5px);
+    padding: 0;
+    min-height: 0;
+  }
+
+  .card-in-hand-wrapper {
+    width: clamp(40px, 3.75vw, 58px);
+    max-width: 58px;
+    min-width: 38px;
+  }
+}
+
+/* Hard override for the live PvP hand tray.
+   The previous change was too indirect: the visible height is driven mostly
+   by the card component size itself, so clamp that directly here. */
+@media (min-width: 768px) {
+  .player-hand-platform {
+    width: min(100%, 640px) !important;
+    padding: 0 8px 0 !important;
+    gap: 0 !important;
+  }
+
+  .player-hand {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .card-in-hand-wrapper {
+    width: clamp(85px, 8vw, 117px) !important;
+    max-width: 117px !important;
+    min-width: 75px !important;
+  }
+
+  .player-hand .card-frame-wrapper {
+    max-width: 117px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .player-bottom-bar {
+    padding: 0 24px 18px;
+  }
+
+  .player-hand-topline {
+    display: none;
+  }
+
+  .player-hand-platform {
+    width: min(100%, 900px) !important;
+    grid-template-columns: 1fr !important;
+    padding: 20px 30px 26px !important;
+    gap: 0 !important;
+  }
+
+  .player-hand {
+    justify-content: center;
+    gap: clamp(14px, 1.35vw, 21px) !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .card-in-hand-wrapper {
+    width: min(8.8vw, 118px) !important;
+    max-width: 118px !important;
+    min-width: 58px !important;
+  }
+
+  .player-hand .card-frame-wrapper {
+    max-width: 118px !important;
+  }
+}

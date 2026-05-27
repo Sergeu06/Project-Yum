@@ -1,0 +1,321 @@
+/* --- Фон страницы --- */
+.result-page-new {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(49, 247, 255, 0.06), transparent 16%),
+    radial-gradient(circle at 82% 10%, rgba(132, 92, 255, 0.08), transparent 18%),
+    radial-gradient(circle at 58% 50%, rgba(255, 196, 92, 0.07), transparent 18%),
+    linear-gradient(180deg, rgba(17, 22, 38, 0.98), rgba(8, 11, 20, 0.99));
+  padding: clamp(20px, 2.4vw, 36px);
+  box-sizing: border-box;
+  font-family: var(--app-font);
+}
+
+.result-page-new::before,
+.result-page-new::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.result-page-new::before {
+  inset: clamp(10px, 1.2vw, 18px);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 58% 49%, rgba(255, 196, 92, 0.12), transparent 16%),
+    radial-gradient(circle at 55% 53%, rgba(255, 196, 92, 0.06), transparent 28%),
+    linear-gradient(180deg, rgba(18, 24, 40, 0.78), rgba(8, 11, 20, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 90px rgba(78, 92, 140, 0.08);
+  z-index: 0;
+}
+
+.result-page-new::after {
+  inset: 0;
+  background:
+    radial-gradient(circle at 57% 50%, rgba(255, 196, 92, 0.14), transparent 12%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.012) 0 1px,
+      transparent 1px 6px
+    );
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+/* --- Карточка результата --- */
+.result-card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(26, 33, 56, 0.96), rgba(19, 25, 44, 0.94));
+  border-radius: 20px;
+  padding: 40px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 35px color-mix(in oklab, var(--accent-yellow) 45%, transparent),
+    0 28px 60px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: min(100%, 420px);
+  min-width: min(300px, 100%);
+  max-width: 420px;
+  overflow: hidden;
+  text-align: center;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* Плавное появление */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Заголовок с бликом --- */
+.result-header {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-inline: 4px;
+  margin: 0;
+  font-size: clamp(1.1rem, 6.5vw, 2.4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  position: relative;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-wrap: balance;
+}
+
+.result-header.technical {
+  font-size: clamp(1rem, 5.2vw, 1.9rem);
+}
+
+.result-header.technical.lose {
+  font-size: clamp(0.86rem, 4.3vw, 1.45rem);
+}
+
+/* Блик для победы */
+.result-header.win {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-pve) 0%,
+    color-mix(in oklab, var(--text-primary) 85%, transparent) 40%,
+    var(--accent-pve) 80%
+  );
+  background-size: 200% 100%; /* расширенный фон для движения */
+  animation: shine 9s ease-in-out infinite;
+}
+
+/* Блик для поражения */
+.result-header.lose {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-pvp) 0%,
+    color-mix(in oklab, var(--text-primary) 85%, transparent) 40%,
+    var(--accent-pvp) 80%
+  );
+  background-size: 200% 100%;
+  animation: shine 9s ease-in-out infinite;
+}
+
+/* Анимация движения блика слева направо */
+@keyframes shine {
+  0% {
+    background-position: -100% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* --- Блок наград --- */
+.rewards {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.reward-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface-2);
+  padding: 15px 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px
+    color-mix(in oklab, var(--accent-yellow) 30%, transparent);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reward-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px
+    color-mix(in oklab, var(--accent-yellow) 40%, transparent);
+}
+
+.reward-label {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.reward-value {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.reward-value.coins {
+  color: var(--accent-yellow);
+}
+.reward-value.exp {
+  color: var(--accent-cyan);
+}
+.reward-value.rating.positive {
+  color: var(--accent-pve);
+}
+.reward-value.rating.negative {
+  color: var(--accent-pvp);
+}
+
+/* --- Кнопка --- */
+.back-button {
+  margin-top: 20px;
+  background: linear-gradient(160deg, var(--surface-3), var(--surface-2));
+  border: 1px solid
+    color-mix(in oklab, var(--accent-yellow) 30%, transparent);
+  border-radius: 12px;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--text-primary);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.55),
+    0 0 0 1px color-mix(in oklab, var(--accent-yellow) 30%, transparent);
+}
+
+/* --- Загрузка --- */
+.loading {
+  color: var(--text-muted);
+  font-size: 1.5rem;
+}
+
+.reward-breakdown { font-size: 0.75rem; color: var(--text-muted); }
+
+@media (min-width: 1024px) {
+  .result-page-new {
+    background:
+      radial-gradient(circle at 12% 12%, rgba(49, 247, 255, 0.04), transparent 14%),
+      radial-gradient(circle at 82% 8%, rgba(132, 92, 255, 0.06), transparent 16%),
+      linear-gradient(180deg, rgba(17, 22, 38, 0.99), rgba(8, 11, 20, 0.99));
+  }
+
+  .result-page-new::before {
+    inset: 12px 18px;
+    border-radius: 34px;
+    background:
+      radial-gradient(circle at 58% 49%, rgba(255, 196, 92, 0.14), transparent 18%),
+      radial-gradient(circle at 58% 49%, rgba(73, 182, 255, 0.04), transparent 34%),
+      linear-gradient(180deg, rgba(19, 24, 40, 0.82), rgba(7, 10, 18, 0.68));
+  }
+
+  .result-page-new::after {
+    background:
+      radial-gradient(circle at 57% 50%, rgba(255, 196, 92, 0.12), transparent 12%),
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02),
+        transparent 12%,
+        transparent 88%,
+        rgba(255, 255, 255, 0.02)
+      ),
+      repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.01) 0 1px,
+        transparent 1px 7px
+      );
+  }
+}
+
+@media (max-width: 480px) {
+  .result-page-new {
+    min-height: var(--tg-viewport-stable-height, 100dvh);
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 68px)
+      12px
+      calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .result-page-new::before {
+    inset: 8px 8px calc(68px + env(safe-area-inset-bottom, 0px)) 8px;
+    border-radius: 24px;
+  }
+
+  .result-page-new::after {
+    inset: 0;
+  }
+
+  .result-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 32px 18px;
+    gap: 20px;
+  }
+
+  .result-header.technical {
+    font-size: clamp(0.96rem, 5vw, 1.7rem);
+  }
+
+  .result-header.technical.lose {
+    font-size: clamp(0.78rem, 4vw, 1.22rem);
+  }
+
+  .rewards {
+    gap: 10px;
+  }
+
+  .reward-item {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+  }
+}
